@@ -35,7 +35,18 @@ def rearrange_program(program, sequence):
             if find_step(current_letter, step, sequence) == highest_distance:
                 new_program += step
                 program = program[:program.index(step)] + program[program.index(step) + 1:]
+                continue
         highest_distance -= 1
+    return new_program
+
+
+def rearrange_program_v2(program, sequence):
+    new_program = ""
+    for letter in sequence[0] + sequence[:0:-1]:
+        if letter in program:
+            new_program += program.count(letter) * letter
+            program.replace(letter, "", program.count(letter))
+    print(new_program)
     return new_program
 
 # change data
@@ -46,7 +57,7 @@ order = "roygbv"
 # define and print answers
 
 answer_a = find_distance(data, order)
-answer_b = find_distance(rearrange_program(data, order), order)
+answer_b = find_distance(rearrange_program_v2(data, order), order)
 
 print(answer_a)
 print(answer_b)
