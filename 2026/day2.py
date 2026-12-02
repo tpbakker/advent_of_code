@@ -39,14 +39,12 @@ def rearrange_program(program, sequence):
         highest_distance -= 1
     return new_program
 
-
 def rearrange_program_v2(program, sequence):
     new_program = ""
     for letter in sequence[0] + sequence[:0:-1]:
         if letter in program:
             new_program += program.count(letter) * letter
             program.replace(letter, "", program.count(letter))
-    print(new_program)
     return new_program
 
 # change data
