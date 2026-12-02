@@ -42,9 +42,7 @@ def rearrange_program(program, sequence):
 def rearrange_program_v2(program, sequence):
     new_program = ""
     for letter in sequence[0] + sequence[:0:-1]:
-        if letter in program:
-            new_program += program.count(letter) * letter
-            program.replace(letter, "", program.count(letter))
+        new_program += program.count(letter) * letter
     return new_program
 
 # change data
